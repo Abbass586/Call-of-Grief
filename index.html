@@ -1,336 +1,984 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nawa e Aza | Official Qaseeda & Noha Portal</title>
-  <script src="https://tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cloudflare.com" />
+  <title>Nawa e Aza | Official Qaseeda & Noha Archive</title>
+  <!-- Premium Fonts: Plus Jakarta Sans, Cinzel Decorative, & Noto Nastaliq Urdu -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cloudflare.com">
   <style>
-    @import url('https://googleapis.com');
+    :root {
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+      --sky-200: #bae6fd;
+      --sky-300: #7dd3fc;
+      --sky-400: #38bdf8;
+      --sky-500: #0ea5e9;
+      --sky-600: #0284c7;
+      --sky-700: #0369a1;
+      --sky-800: #075985;
+      --sky-900: #0c4a6e;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --gold-accent: #f59e0b;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --shadow-sky: 0 20px 50px -12px rgba(2, 132, 199, 0.22);
+      --shadow-card: 0 10px 30px -5px rgba(12, 74, 110, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f0f9ff;
-      color: #0c4a6e;
+      background-color: var(--sky-50);
+      color: var(--slate-900);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 115px;
+      position: relative;
     }
-    .brand-font {
-      font-family: 'Cinzel', serif;
+
+    /* Animated Ambient Sky Background & Subtle Islamic Geometric Pattern */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: radial-gradient(circle at 15% 15%, #e0f2fe 0%, transparent 45%),
+                  radial-gradient(circle at 85% 25%, #bae6fd 0%, transparent 50%),
+                  radial-gradient(circle at 50% 85%, #e0f2fe 0%, #f8fafc 70%);
     }
-    .sky-gradient {
-      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 50%, #7dd3fc 100%);
+
+    .bg-pattern {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://w3.org fill='none' stroke='%230369a1' stroke-width='1.5'%3E%3Cpolygon points='40,2 51,29 78,40 51,51 40,78 29,51 2,40 29,29'/%3E%3Crect x='14' y='14' width='52' height='52'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px;
+      pointer-events: none;
     }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid #bae6fd;
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.55;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+      pointer-events: none;
     }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col">
 
-  <!-- Navigation -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-sky-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full sky-gradient flex items-center justify-center text-white shadow">
-          <i class="fa-solid fa-microphone-lines"></i>
-        </div>
-        <div>
-          <h1 class="brand-font text-2xl font-bold text-sky-900 tracking-wide">Nawa e Aza</h1>
-          <p class="text-xs text-sky-600 font-medium">Official Qaseeda & Noha Portal</p>
-        </div>
-      </div>
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: var(--sky-300);
+      top: -100px;
+      left: -100px;
+    }
 
-      <nav class="flex items-center gap-6 text-sm font-semibold text-sky-800">
-        <a href="#releases" class="hover:text-sky-500 transition">Releases</a>
-        <a href="#upload-studio" class="hover:text-sky-500 transition">Creator Studio</a>
-        <a href="#about" class="hover:text-sky-500 transition">About</a>
-        <a href="#upload-studio" class="bg-sky-500 hover:bg-sky-600 text-white px-4 py-2 rounded-full shadow transition">
-          <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Upload Track
-        </a>
-      </nav>
-    </div>
-  </header>
+    .orb-2 {
+      width: 360px;
+      height: 360px;
+      background: var(--sky-400);
+      bottom: 10%;
+      right: -80px;
+      animation-delay: -6s;
+    }
 
-  <!-- Hero Section -->
-  <section class="sky-gradient text-white py-16 px-4 shadow-inner">
-    <div class="max-w-5xl mx-auto text-center">
-      <span class="inline-block bg-white/20 text-white text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 font-semibold">
-        Official Audio & Video Platform
-      </span>
-      <h2 class="brand-font text-4xl md:text-6xl font-bold mb-4 drop-shadow">
-        Nawa e Aza
-      </h2>
-      <p class="max-w-2xl mx-auto text-sky-50 text-base md:text-lg mb-8 leading-relaxed">
-        Dedicated to original Qaseeda and Noha recitations. Listen to high-quality MP3 audio, watch full video kalaam, and read complete lyrics.
-      </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="#releases" class="bg-white text-sky-700 hover:bg-sky-50 font-bold px-6 py-3 rounded-full shadow-lg transition">
-          <i class="fa-solid fa-play mr-2"></i> Explore Audio & Video
-        </a>
-        <a href="#upload-studio" class="bg-sky-900/40 hover:bg-sky-900/60 border border-white/40 text-white font-semibold px-6 py-3 rounded-full transition">
-          <i class="fa-solid fa-plus mr-2"></i> Add New Recording
-        </a>
-      </div>
-    </div>
-  </section>
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.08); }
+    }
 
-  <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-4 py-12 flex-1 w-full space-y-16">
+    .urdu-font {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      line-height: 2.2;
+    }
 
-    <!-- Filter & Releases Section -->
-    <section id="releases">
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-        <div>
-          <h3 class="brand-font text-2xl md:text-3xl font-bold text-sky-950">My Releases</h3>
-          <p class="text-sm text-sky-700">Stream MP3 audio, download tracks, or watch video recitations</p>
-        </div>
+    /* Sticky Frosted Glass Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(186, 230, 253, 0.8);
+      box-shadow: 0 4px 25px rgba(2, 132, 199, 0.08);
+    }
 
-        <div class="flex bg-sky-100 p-1 rounded-full border border-sky-200">
-          <button onclick="filterTracks('all')" id="btn-all" class="filter-btn bg-sky-500 text-white px-4 py-1.5 rounded-full text-sm font-semibold transition">All</button>
-          <button onclick="filterTracks('Noha')" id="btn-Noha" class="filter-btn text-sky-800 px-4 py-1.5 rounded-full text-sm font-semibold transition">Noha</button>
-          <button onclick="filterTracks('Qaseeda')" id="btn-Qaseeda" class="filter-btn text-sky-800 px-4 py-1.5 rounded-full text-sm font-semibold transition">Qaseeda</button>
-        </div>
-      </div>
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-      <!-- Tracks Grid -->
-      <div id="tracks-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Cards rendered by JS -->
-      </div>
-    </section>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
 
-    <!-- Creator Upload Studio -->
-    <section id="upload-studio" class="glass-card rounded-3xl p-6 md:p-10 shadow-lg">
-      <div class="max-w-3xl mx-auto">
-        <div class="text-center mb-8">
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-100 px-3 py-1 rounded-full">Creator Studio</span>
-          <h3 class="brand-font text-2xl md:text-3xl font-bold text-sky-950 mt-2">Publish Your Qaseeda or Noha</h3>
-          <p class="text-sm text-sky-700 mt-1">
-            Add your recorded MP3 file, YouTube video link (or MP4 file), and lyrics to display on your site.
-          </p>
-        </div>
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--sky-400), var(--sky-700));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.38);
+      position: relative;
+      overflow: hidden;
+    }
 
-        <form id="upload-form" class="space-y-5">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div>
-              <label class="block text-sm font-semibold text-sky-900 mb-1">Kalaam Title *</label>
-              <input type="text" id="track-title" required placeholder="e.g., Salam Ya Hussain (A.S)"
-                class="w-full px-4 py-2.5 rounded-xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 bg-white" />
-            </div>
+    .brand-emblem::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s;
+    }
 
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-sm font-semibold text-sky-900 mb-1">Category *</label>
-                <select id="track-category" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 bg-white">
-                  <option value="Noha">Noha</option>
-                  <option value="Qaseeda">Qaseeda</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-sm font-semibold text-sky-900 mb-1">Year *</label>
-                <input type="text" id="track-year" value="2026 / 1448 AH" required
-                  class="w-full px-3 py-2.5 rounded-xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 bg-white" />
-              </div>
-            </div>
-          </div>
+    .brand:hover .brand-emblem::after {
+      transform: translateX(100%);
+    }
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div>
-              <label class="block text-sm font-semibold text-sky-900 mb-1">Upload MP3 Audio File</label>
-              <input type="file" id="track-audio-file" accept="audio/*"
-                class="w-full text-sm text-sky-800 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-sky-100 file:text-sky-700 hover:file:bg-sky-200 border border-sky-200 rounded-xl p-1.5 bg-white" />
-              <input type="url" id="track-audio-url" placeholder="Or paste direct MP3 link (https://...)"
-                class="mt-2 w-full px-3 py-2 text-sm rounded-xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 bg-white" />
-            </div>
+    .brand-titles h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--sky-900), var(--sky-600));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
 
-            <div>
-              <label class="block text-sm font-semibold text-sky-900 mb-1">Upload Video File or YouTube Link</label>
-              <input type="file" id="track-video-file" accept="video/*"
-                class="w-full text-sm text-sky-800 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-sky-100 file:text-sky-700 hover:file:bg-sky-200 border border-sky-200 rounded-xl p-1.5 bg-white" />
-              <input type="url" id="track-video-url" placeholder="Or paste YouTube / MP4 URL"
-                class="mt-2 w-full px-3 py-2 text-sm rounded-xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 bg-white" />
-            </div>
-          </div>
+    .brand-titles span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sky-600);
+    }
 
-          <div>
-            <label class="block text-sm font-semibold text-sky-900 mb-1">Kalaam Lyrics (Urdu / Roman / English)</label>
-            <textarea id="track-lyrics" rows="4" placeholder="Write or paste your Qaseeda or Noha lyrics here..."
-              class="w-full px-4 py-3 rounded-xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 bg-white"></textarea>
-          </div>
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
 
-          <button type="submit" class="w-full sky-gradient hover:opacity-95 text-white font-bold py-3.5 rounded-xl shadow-md transition text-base">
-            <i class="fa-solid fa-upload mr-2"></i> Publish to Nawa e Aza
-          </button>
-        </form>
-      </div>
-    </section>
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate-700);
+      font-weight: 600;
+      font-size: 0.94rem;
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.25s;
+    }
 
-    <!-- About Section -->
-    <section id="about" class="bg-sky-100/70 border border-sky-200 rounded-3xl p-8 text-center max-w-4xl mx-auto">
-      <h3 class="brand-font text-2xl font-bold text-sky-950 mb-3">About Nawa e Aza</h3>
-      <p class="text-sky-800 text-sm md:text-base leading-relaxed">
-        <strong>Nawa e Aza</strong> is an official digital archive and promotional platform dedicated to sharing heartfelt Qaseedas and Nohas. All audio MP3s, video recitations, and lyrics are published directly for listeners worldwide.
-      </p>
-      <div class="flex justify-center gap-4 mt-6">
-        <a href="#" class="w-10 h-10 rounded-full bg-white text-sky-600 hover:bg-sky-500 hover:text-white flex items-center justify-center shadow transition"><i class="fa-brands fa-youtube"></i></a>
-        <a href="#" class="w-10 h-10 rounded-full bg-white text-sky-600 hover:bg-sky-500 hover:text-white flex items-center justify-center shadow transition"><i class="fa-brands fa-instagram"></i></a>
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2.5px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--sky-400), var(--sky-600));
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--sky-600);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-toggle {
+      background: var(--sky-100);
+      border: 1px solid var(--sky-300);
+      color: var(--sky-800);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-toggle:hover {
+      background: var(--sky-500);
+      color: white;
+      border-color: var(--sky-500);
+    }
+
+    .yt-pill {
+      background: linear-gradient(135deg, var(--sky-500), var(--sky-700));
+      color: white;
+      text-decoration: none;
+      padding: 9px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.32);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .yt-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.42);
+    }
+
+    /* Hero Showcase */
+    .hero-wrapper {
+      max-width: 1280px;
+      margin: 32px auto 0;
+      padding: 0 28px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(130deg, #0369a1 0%, #0284c7 40%, #0ea5e9 75%, #38bdf8 100%);
+      border-radius: 32px;
+      padding: 64px 56px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sky);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.5;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 7px 18px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h2 {
+      font-size: 3.3rem;
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 18px;
+      letter-spacing: -0.8px;
+    }
+
+    .hero-urdu-subtitle {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 1.55rem;
+      color: #e0f2fe;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .hero-content p {
+      font-size: 1.06rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 560px;
+      margin-bottom: 32px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-hero-primary {
+      background: white;
+      color: var(--sky-800);
+      padding: 15px 30px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(12, 74, 110, 0.25);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .btn-hero-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(12, 74, 110, 0.35);
+    }
+
+    .btn-hero-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: white;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      padding: 15px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      backdrop-filter: blur(6px);
+      transition: background 0.25s;
+    }
+
 Use code with caution.
-
-
-
-Noha
-Track Title
-
-
-
-
-
-
-
-Now Playing
-Nawa e Aza Official Audio
- Download MP3
-
-
-© 2026 Nawa e Aza. All Rights Reserved.
-// Starter sample placeholder so you can see how your own uploads will look
-// Replace or add your real recordings using the Creator Studio form or directly in this array
-let tracks = [
-{
-id: 1,
-title: "Sample Release — Upload Your First Noha",
-category: "Noha",
-year: "2026 / 1448 AH",
-audioUrl: "",
-videoUrl: "",
-lyrics: "Your Noha or Qaseeda lyrics will appear here when visitors click 'Read Lyrics'.\n\nUse the Creator Studio below to upload your own MP3 and Video recordings."
+.btn-hero-secondary:hover {
+background: rgba(255, 255, 255, 0.26);
 }
-];
-let currentFilter = 'all';
-function renderTracks() {
-const container = document.getElementById('tracks-container');
-container.innerHTML = '';
-const filtered = currentFilter === 'all'
-? tracks
-: tracks.filter(t => t.category === currentFilter);
-if (filtered.length === 0) {
-container.innerHTML = <p class="col-span-full text-center text-sky-700 py-8">No releases in this category yet. Upload one below!</p>;
-return;
+/* Hero Glass Spotlight Card */
+.hero-spotlight {
+position: relative;
+z-index: 2;
+background: rgba(255, 255, 255, 0.16);
+backdrop-filter: blur(16px);
+border: 1px solid rgba(255, 255, 255, 0.38);
+border-radius: 26px;
+padding: 32px;
+text-align: center;
+box-shadow: 0 20px 40px rgba(3, 105, 161, 0.25);
 }
-filtered.forEach(track => {
-const card = document.createElement('div');
-card.className = 'glass-card rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between';
-card.innerHTML = `
-
-
-
-${track.category}
-
-${track.year}
-
-${track.title}
-Reciter: Nawa e Aza
- Play MP3
-
-
- Watch Video
-
-
-
- Read Lyrics
-
-
-`;
-container.appendChild(card);
-});
+.vinyl-disc {
+width: 110px;
+height: 110px;
+margin: 0 auto 20px;
+border-radius: 50%;
+background: conic-gradient(from 0deg, #0c4a6e, #38bdf8, #0284c7, #bae6fd, #0c4a6e);
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+animation: spinSlow 14s linear infinite;
+border: 4px solid rgba(255, 255, 255, 0.7);
 }
-function filterTracks(category) {
-currentFilter = category;
-document.querySelectorAll('.filter-btn').forEach(btn => {
-btn.classList.remove('bg-sky-500', 'text-white');
-btn.classList.add('text-sky-800');
-});
-const activeBtn = document.getElementById('btn-' + category);
-activeBtn.classList.add('bg-sky-500', 'text-white');
-activeBtn.classList.remove('text-sky-800');
-renderTracks();
+.vinyl-disc-inner {
+width: 38px;
+height: 38px;
+border-radius: 50%;
+background: white;
+color: var(--sky-700);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1rem;
 }
-function playAudio(id) {
-const track = tracks.find(t => t.id === id);
-if (!track.audioUrl) {
-alert('No MP3 file attached to this sample yet. Upload your MP3 in the Creator Studio below!');
-return;
+@keyframes spinSlow {
+from { transform: rotate(0deg); }
+to { transform: rotate(360deg); }
 }
-const bar = document.getElementById('audio-bar');
-const audio = document.getElementById('main-audio');
-const dl = document.getElementById('player-download');
-document.getElementById('player-title').textContent = track.title;
-document.getElementById('player-subtitle').textContent = ${track.category} • ${track.year};
-audio.src = track.audioUrl;
-dl.href = track.audioUrl;
-dl.setAttribute('download', ${track.title}.mp3);
-bar.classList.remove('hidden');
-audio.play();
+.hero-spotlight h3 {
+font-size: 1.35rem;
+font-weight: 800;
+margin-bottom: 6px;
 }
-function getYouTubeEmbed(url) {
-const regExp = /(?:youtube.com(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu.be/)([^"&?/\s]{11})/;
-const match = url.match(regExp);
-return match ? https://youtube.com{match[1]} : null;
+.hero-spotlight p {
+font-size: 0.9rem;
+color: #e0f2fe;
+margin-bottom: 20px;
 }
-function openVideo(id) {
-const track = tracks.find(t => t.id === id);
-if (!track.videoUrl) {
-alert('No video link or file attached to this sample yet. Add a YouTube link or MP4 in the Creator Studio below!');
-return;
+.hero-stats {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 10px;
+background: rgba(12, 74, 110, 0.3);
+padding: 14px 10px;
+border-radius: 16px;
 }
-document.getElementById('modal-badge').textContent = ${track.category} Video;
-document.getElementById('modal-title').textContent = track.title;
-const ytEmbed = getYouTubeEmbed(track.videoUrl);
-const body = document.getElementById('modal-body');
-if (ytEmbed) {
-body.innerHTML = <div class="aspect-video w-full rounded-xl overflow-hidden bg-black"> <iframe class="w-full h-full" src="${ytEmbed}" frameborder="0" allowfullscreen></iframe> </div>;
-} else {
-body.innerHTML = <video controls autoplay class="w-full rounded-xl bg-black max-h-[60vh]" src="${track.videoUrl}"></video>;
+.hero-stats div strong {
+display: block;
+font-size: 1.15rem;
+font-weight: 800;
 }
-document.getElementById('media-modal').classList.remove('hidden');
+.hero-stats div span {
+font-size: 0.72rem;
+text-transform: uppercase;
+letter-spacing: 0.8px;
+opacity: 0.85;
 }
-function openLyrics(id) {
-const track = tracks.find(t => t.id === id);
-document.getElementById('modal-badge').textContent = ${track.category} Lyrics;
-document.getElementById('modal-title').textContent = track.title;
-document.getElementById('modal-body').innerHTML =  <div class="whitespace-pre-line text-center text-sky-950 leading-loose text-base font-medium bg-sky-50 p-6 rounded-2xl border border-sky-100"> ${track.lyrics || 'Lyrics have not been added for this kalaam yet.'} </div>;
-document.getElementById('media-modal').classList.remove('hidden');
+/* Main Content Container */
+.container {
+max-width: 1280px;
+margin: 56px auto;
+padding: 0 28px;
 }
-function closeModal() {
-document.getElementById('media-modal').classList.add('hidden');
-document.getElementById('modal-body').innerHTML = '';
+.section-top {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+flex-wrap: wrap;
+gap: 20px;
+margin-bottom: 30px;
 }
-document.getElementById('upload-form').addEventListener('submit', function(e) {
-e.preventDefault();
-const title = document.getElementById('track-title').value.trim();
-const category = document.getElementById('track-category').value;
-const year = document.getElementById('track-year').value.trim();
-const lyrics = document.getElementById('track-lyrics').value.trim();
-const audioFile = document.getElementById('track-audio-file').files[0];
-const audioUrlInput = document.getElementById('track-audio-url').value.trim();
-const audioUrl = audioFile ? URL.createObjectURL(audioFile) : audioUrlInput;
-const videoFile = document.getElementById('track-video-file').files[0];
-const videoUrlInput = document.getElementById('track-video-url').value.trim();
-const videoUrl = videoFile ? URL.createObjectURL(videoFile) : videoUrlInput;
-tracks.unshift({
-id: Date.now(),
-title,
-category,
-year,
-audioUrl,
-videoUrl,
-lyrics
-});
-renderTracks();
-this.reset();
-document.getElementById('releases').scrollIntoView({ behavior: 'smooth' });
-});
-renderTracks();
-
-
+.section-heading span {
+display: inline-block;
+font-size: 0.78rem;
+font-weight: 800;
+text-transform: uppercase;
+letter-spacing: 1.8px;
+color: var(--sky-600);
+margin-bottom: 6px;
+}
+.section-heading h3 {
+font-size: 2.1rem;
+font-weight: 800;
+color: var(--sky-900);
+letter-spacing: -0.5px;
+}
+/* Video Theater Section */
+.theater-shell {
+background: var(--glass-bg);
+backdrop-filter: blur(16px);
+border: 1px solid var(--glass-border);
+border-radius: 28px;
+padding: 28px;
+box-shadow: var(--shadow-sky);
+}
+.theater-grid {
+display: grid;
+grid-template-columns: 1.45fr 0.55fr;
+gap: 24px;
+}
+.video-stage {
+position: relative;
+padding-bottom: 56.25%;
+height: 0;
+border-radius: 20px;
+overflow: hidden;
+background: var(--sky-900);
+box-shadow: 0 12px 30px rgba(12, 74, 110, 0.25);
+}
+.video-stage iframe {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+border: none;
+}
+.playlist-panel {
+background: rgba(240, 249, 255, 0.9);
+border: 1px solid var(--sky-200);
+border-radius: 20px;
+padding: 20px;
+display: flex;
+flex-direction: column;
+max-height: 410px;
+}
+.playlist-panel h4 {
+font-size: 1rem;
+font-weight: 800;
+color: var(--sky-900);
+margin-bottom: 14px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.playlist-list {
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+gap: 10px;
+padding-right: 4px;
+}
+.playlist-item {
+background: white;
+border: 1px solid var(--sky-100);
+border-radius: 14px;
+padding: 12px 14px;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 12px;
+transition: all 0.2s;
+text-align: left;
+}
+.playlist-item:hover, .playlist-item.active {
+border-color: var(--sky-500);
+background: var(--sky-100);
+transform: translateX(4px);
+}
+.playlist-icon {
+width: 36px;
+height: 36px;
+border-radius: 10px;
+background: var(--sky-500);
+color: white;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+font-size: 0.85rem;
+}
+.playlist-meta strong {
+display: block;
+font-size: 0.88rem;
+color: var(--sky-900);
+}
+.playlist-meta span {
+font-size: 0.76rem;
+color: var(--slate-500);
+}
+.theater-footer {
+margin-top: 18px;
+padding-top: 16px;
+border-top: 1px solid var(--sky-200);
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 12px;
+}
+/* Search & Filter Toolbar */
+.toolbar {
+display: flex;
+flex-wrap: wrap;
+gap: 14px;
+align-items: center;
+}
+.search-box {
+position: relative;
+min-width: 260px;
+}
+.search-box i {
+position: absolute;
+left: 16px;
+top: 50%;
+transform: translateY(-50%);
+color: var(--sky-600);
+}
+.search-box input {
+width: 100%;
+padding: 11px 16px 11px 42px;
+border-radius: 50px;
+border: 1.5px solid var(--sky-200);
+background: white;
+font-family: inherit;
+font-size: 0.9rem;
+color: var(--slate-900);
+outline: none;
+transition: border-color 0.25s, box-shadow 0.25s;
+}
+.search-box input:focus {
+border-color: var(--sky-500);
+box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+}
+.pill-tabs {
+display: flex;
+background: white;
+padding: 5px;
+border-radius: 50px;
+border: 1px solid var(--sky-200);
+box-shadow: 0 4px 12px rgba(2, 132, 199, 0.06);
+}
+.pill-tab {
+border: none;
+background: transparent;
+padding: 8px 20px;
+border-radius: 50px;
+font-family: inherit;
+font-weight: 700;
+font-size: 0.86rem;
+color: var(--slate-500);
+cursor: pointer;
+transition: all 0.25s;
+}
+.pill-tab.active {
+background: linear-gradient(135deg, var(--sky-500), var(--sky-600));
+color: white;
+box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+}
+/* Recitation Cards Grid */
+.cards-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+gap: 26px;
+}
+.recitation-card {
+background: var(--glass-bg);
+backdrop-filter: blur(14px);
+border: 1px solid var(--glass-border);
+border-radius: 24px;
+padding: 26px;
+box-shadow: var(--shadow-card);
+transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+position: relative;
+overflow: hidden;
+}
+.recitation-card::before {
+content: "";
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 4px;
+background: linear-gradient(90deg, var(--sky-400), var(--sky-600));
+opacity: 0;
+transition: opacity 0.3s;
+}
+.recitation-card:hover {
+transform: translateY(-6px);
+box-shadow: var(--shadow-sky);
+border-color: var(--sky-300);
+}
+.recitation-card:hover::before {
+opacity: 1;
+}
+.card-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 16px;
+}
+.type-pill {
+padding: 5px 14px;
+border-radius: 50px;
+font-size: 0.74rem;
+font-weight: 800;
+letter-spacing: 0.8px;
+text-transform: uppercase;
+}
+.type-noha {
+background: var(--sky-100);
+color: var(--sky-700);
+border: 1px solid var(--sky-200);
+}
+.type-qaseeda {
+background: #fef3c7;
+color: #b45309;
+border: 1px solid #fde68a;
+}
+.hijri-year {
+font-size: 0.82rem;
+font-weight: 700;
+color: var(--slate-500);
+background: white;
+padding: 4px 12px;
+border-radius: 50px;
+}
+.card-title-en {
+font-size: 1.3rem;
+font-weight: 800;
+color: var(--sky-900);
+margin-bottom: 4px;
+}
+.card-title-ur {
+font-family: 'Noto Nastaliq Urdu', serif;
+font-size: 1.15rem;
+color: var(--sky-700);
+margin-bottom: 10px;
+}
+.card-credits {
+font-size: 0.86rem;
+color: var(--slate-500);
+margin-bottom: 22px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.card-controls {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+.primary-btns {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+}
+.secondary-btns {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+}
+.action-btn {
+border: none;
+padding: 11px 14px;
+border-radius: 14px;
+font-family: inherit;
+font-weight: 700;
+font-size: 0.85rem;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+text-decoration: none;
+transition: all 0.2s ease;
+}
+.btn-mp3 {
+background: linear-gradient(135deg, var(--sky-500), var(--sky-600));
+color: white;
+box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
+}
+.btn-mp3:hover {
+background: linear-gradient(135deg, var(--sky-600), var(--sky-700));
+transform: translateY(-1px);
+}
+.btn-yt {
+background: var(--sky-100);
+color: var(--sky-800);
+border: 1px solid var(--sky-200);
+}
+.btn-yt:hover {
+background: var(--sky-200);
+}
+.btn-kalam {
+background: white;
+color: var(--slate-700);
+border: 1px solid #cbd5e1;
+}
+.btn-kalam:hover {
+border-color: var(--sky-500);
+color: var(--sky-600);
+}
+.btn-dl {
+background: white;
+color: var(--slate-700);
+border: 1px solid #cbd5e1;
+}
+.btn-dl:hover {
+border-color: var(--sky-500);
+color: var(--sky-600);
+}
+/* About & Social Connect Banner */
+.about-card {
+background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(224,242,254,0.85));
+border: 1px solid var(--sky-200);
+border-radius: 28px;
+padding: 44px;
+box-shadow: var(--shadow-card);
+display: grid;
+grid-template-columns: 1.3fr 0.7fr;
+gap: 36px;
+align-items: center;
+}
+.about-card h3 {
+font-size: 1.9rem;
+font-weight: 800;
+color: var(--sky-900);
+margin-bottom: 14px;
+}
+.about-card p {
+color: var(--slate-700);
+line-height: 1.8;
+font-size: 1rem;
+margin-bottom: 22px;
+}
+.social-row {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+}
+.social-chip {
+background: white;
+border: 1px solid var(--sky-200);
+color: var(--sky-800);
+padding: 10px 18px;
+border-radius: 50px;
+text-decoration: none;
+font-weight: 700;
+font-size: 0.86rem;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+transition: all 0.2s;
+}
+.social-chip:hover {
+background: var(--sky-600);
+color: white;
+border-color: var(--sky-600);
+}
+/* Kalam Lyrics Modal */
+.modal-overlay {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(12, 74, 110, 0.65);
+backdrop-filter: blur(8px);
+z-index: 2500;
+align-items: center;
+justify-content: center;
+padding: 20px;
+}
+.modal-overlay.active {
+display: flex;
+}
+.modal-box {
+background: white;
+width: 100%;
+max-width: 650px;
+border-radius: 28px;
+padding: 36px;
+box-shadow: 0 30px 60px rgba(12, 74, 110, 0.35);
+max-height: 86vh;
+overflow-y: auto;
+position: relative;
+border: 1px solid var(--sky-200);
+}
+.modal-close {
+position: absolute;
+top: 22px;
+right: 22px;
+width: 40px;
+height: 40px;
+border-radius: 50%;
+border: none;
+background: var(--sky-100);
+color: var(--sky-900);
+font-size: 1.1rem;
+cursor: pointer;
+transition: background 0.2s;
+}
+.modal-close:hover {
+background: var(--sky-200);
+}
+.kalam-sheet {
+margin-top: 22px;
+background: linear-gradient(180deg, var(--sky-50), #ffffff);
+border: 1px solid var(--sky-200);
+border-radius: 20px;
+padding: 28px;
+text-align: center;
+white-space: pre-line;
+font-size: 1.15rem;
+line-height: 2.1;
+color: var(--sky-900);
+}
+/* Docked Glass Audio Player with Animated Equalizer */
+.dock-player {
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+background: rgba(12, 74, 110, 0.94);
+backdrop-filter: blur(18px);
+border-top: 1px solid rgba(125, 211, 252, 0.35);
+color: white;
+padding: 14px 28px;
+z-index: 2000;
+box-shadow: 0 -10px 35px rgba(12, 74, 110, 0.28);
+}
+.dock-inner {
+max-width: 1280px;
+margin: 0 auto;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 24px;
+flex-wrap: wrap;
+}
+.now-playing {
+display: flex;
+align-items: center;
+gap: 14px;
+min-width: 240px;
+}
+.equalizer {
+display: flex;
+align-items: flex-end;
+gap: 3px;
+height: 24px;
+width: 28px;
+justify-content: center;
+}
+.equalizer span {
+width: 4px;
+height: 6px;
+background: var(--sky-300);
+border-radius: 4px;
+transition: height 0.2s;
+}
+.equalizer.playing span {
+animation: eqBounce 0.8s ease-in-out infinite alternate;
+}
+.equalizer.playing span:nth-child(2) { animation-delay: 0.2s; }
+.equalizer.playing span:nth-child(3) { animation-delay: 0.4s; }
+.equalizer.playing span:nth-child(4) { animation-delay: 0.15s; }
+@keyframes eqBounce {
+0% { height: 6px; }
+100% { height: 24px; }
+}
+.dock-audio {
+flex: 1;
+min-width: 280px;
+height: 40px;
+border-radius: 50px;
+}
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+.hero-banner, .theater-grid, .about-card {
+grid-template-columns: 1fr;
+}
+.hero-banner {
+padding: 44px 30px;
+}
+.hero-content h2 {
+font-size: 2.4rem;
+}
+.nav-links {
+display: none;
+}
+}
