@@ -1,0 +1,336 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nawa e Aza | Official Qaseeda & Noha Portal</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cloudflare.com" />
+  <style>
+    @import url('https://googleapis.com');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f0f9ff;
+      color: #0c4a6e;
+    }
+    .brand-font {
+      font-family: 'Cinzel', serif;
+    }
+    .sky-gradient {
+      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 50%, #7dd3fc 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid #bae6fd;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-sky-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full sky-gradient flex items-center justify-center text-white shadow">
+          <i class="fa-solid fa-microphone-lines"></i>
+        </div>
+        <div>
+          <h1 class="brand-font text-2xl font-bold text-sky-900 tracking-wide">Nawa e Aza</h1>
+          <p class="text-xs text-sky-600 font-medium">Official Qaseeda & Noha Portal</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-6 text-sm font-semibold text-sky-800">
+        <a href="#releases" class="hover:text-sky-500 transition">Releases</a>
+        <a href="#upload-studio" class="hover:text-sky-500 transition">Creator Studio</a>
+        <a href="#about" class="hover:text-sky-500 transition">About</a>
+        <a href="#upload-studio" class="bg-sky-500 hover:bg-sky-600 text-white px-4 py-2 rounded-full shadow transition">
+          <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Upload Track
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="sky-gradient text-white py-16 px-4 shadow-inner">
+    <div class="max-w-5xl mx-auto text-center">
+      <span class="inline-block bg-white/20 text-white text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 font-semibold">
+        Official Audio & Video Platform
+      </span>
+      <h2 class="brand-font text-4xl md:text-6xl font-bold mb-4 drop-shadow">
+        Nawa e Aza
+      </h2>
+      <p class="max-w-2xl mx-auto text-sky-50 text-base md:text-lg mb-8 leading-relaxed">
+        Dedicated to original Qaseeda and Noha recitations. Listen to high-quality MP3 audio, watch full video kalaam, and read complete lyrics.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#releases" class="bg-white text-sky-700 hover:bg-sky-50 font-bold px-6 py-3 rounded-full shadow-lg transition">
+          <i class="fa-solid fa-play mr-2"></i> Explore Audio & Video
+        </a>
+        <a href="#upload-studio" class="bg-sky-900/40 hover:bg-sky-900/60 border border-white/40 text-white font-semibold px-6 py-3 rounded-full transition">
+          <i class="fa-solid fa-plus mr-2"></i> Add New Recording
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-12 flex-1 w-full space-y-16">
+
+    <!-- Filter & Releases Section -->
+    <section id="releases">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div>
+          <h3 class="brand-font text-2xl md:text-3xl font-bold text-sky-950">My Releases</h3>
+          <p class="text-sm text-sky-700">Stream MP3 audio, download tracks, or watch video recitations</p>
+        </div>
+
+        <div class="flex bg-sky-100 p-1 rounded-full border border-sky-200">
+          <button onclick="filterTracks('all')" id="btn-all" class="filter-btn bg-sky-500 text-white px-4 py-1.5 rounded-full text-sm font-semibold transition">All</button>
+          <button onclick="filterTracks('Noha')" id="btn-Noha" class="filter-btn text-sky-800 px-4 py-1.5 rounded-full text-sm font-semibold transition">Noha</button>
+          <button onclick="filterTracks('Qaseeda')" id="btn-Qaseeda" class="filter-btn text-sky-800 px-4 py-1.5 rounded-full text-sm font-semibold transition">Qaseeda</button>
+        </div>
+      </div>
+
+      <!-- Tracks Grid -->
+      <div id="tracks-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Creator Upload Studio -->
+    <section id="upload-studio" class="glass-card rounded-3xl p-6 md:p-10 shadow-lg">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-100 px-3 py-1 rounded-full">Creator Studio</span>
+          <h3 class="brand-font text-2xl md:text-3xl font-bold text-sky-950 mt-2">Publish Your Qaseeda or Noha</h3>
+          <p class="text-sm text-sky-700 mt-1">
+            Add your recorded MP3 file, YouTube video link (or MP4 file), and lyrics to display on your site.
+          </p>
+        </div>
+
+        <form id="upload-form" class="space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold text-sky-900 mb-1">Kalaam Title *</label>
+              <input type="text" id="track-title" required placeholder="e.g., Salam Ya Hussain (A.S)"
+                class="w-full px-4 py-2.5 rounded-xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 bg-white" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-semibold text-sky-900 mb-1">Category *</label>
+                <select id="track-category" class="w-full px-3 py-2.5 rounded-xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 bg-white">
+                  <option value="Noha">Noha</option>
+                  <option value="Qaseeda">Qaseeda</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-sky-900 mb-1">Year *</label>
+                <input type="text" id="track-year" value="2026 / 1448 AH" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 bg-white" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold text-sky-900 mb-1">Upload MP3 Audio File</label>
+              <input type="file" id="track-audio-file" accept="audio/*"
+                class="w-full text-sm text-sky-800 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-sky-100 file:text-sky-700 hover:file:bg-sky-200 border border-sky-200 rounded-xl p-1.5 bg-white" />
+              <input type="url" id="track-audio-url" placeholder="Or paste direct MP3 link (https://...)"
+                class="mt-2 w-full px-3 py-2 text-sm rounded-xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 bg-white" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-sky-900 mb-1">Upload Video File or YouTube Link</label>
+              <input type="file" id="track-video-file" accept="video/*"
+                class="w-full text-sm text-sky-800 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-sky-100 file:text-sky-700 hover:file:bg-sky-200 border border-sky-200 rounded-xl p-1.5 bg-white" />
+              <input type="url" id="track-video-url" placeholder="Or paste YouTube / MP4 URL"
+                class="mt-2 w-full px-3 py-2 text-sm rounded-xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-sky-900 mb-1">Kalaam Lyrics (Urdu / Roman / English)</label>
+            <textarea id="track-lyrics" rows="4" placeholder="Write or paste your Qaseeda or Noha lyrics here..."
+              class="w-full px-4 py-3 rounded-xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 bg-white"></textarea>
+          </div>
+
+          <button type="submit" class="w-full sky-gradient hover:opacity-95 text-white font-bold py-3.5 rounded-xl shadow-md transition text-base">
+            <i class="fa-solid fa-upload mr-2"></i> Publish to Nawa e Aza
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-sky-100/70 border border-sky-200 rounded-3xl p-8 text-center max-w-4xl mx-auto">
+      <h3 class="brand-font text-2xl font-bold text-sky-950 mb-3">About Nawa e Aza</h3>
+      <p class="text-sky-800 text-sm md:text-base leading-relaxed">
+        <strong>Nawa e Aza</strong> is an official digital archive and promotional platform dedicated to sharing heartfelt Qaseedas and Nohas. All audio MP3s, video recitations, and lyrics are published directly for listeners worldwide.
+      </p>
+      <div class="flex justify-center gap-4 mt-6">
+        <a href="#" class="w-10 h-10 rounded-full bg-white text-sky-600 hover:bg-sky-500 hover:text-white flex items-center justify-center shadow transition"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" class="w-10 h-10 rounded-full bg-white text-sky-600 hover:bg-sky-500 hover:text-white flex items-center justify-center shadow transition"><i class="fa-brands fa-instagram"></i></a>
+Use code with caution.
+
+
+
+Noha
+Track Title
+
+
+
+
+
+
+
+Now Playing
+Nawa e Aza Official Audio
+ Download MP3
+
+
+© 2026 Nawa e Aza. All Rights Reserved.
+// Starter sample placeholder so you can see how your own uploads will look
+// Replace or add your real recordings using the Creator Studio form or directly in this array
+let tracks = [
+{
+id: 1,
+title: "Sample Release — Upload Your First Noha",
+category: "Noha",
+year: "2026 / 1448 AH",
+audioUrl: "",
+videoUrl: "",
+lyrics: "Your Noha or Qaseeda lyrics will appear here when visitors click 'Read Lyrics'.\n\nUse the Creator Studio below to upload your own MP3 and Video recordings."
+}
+];
+let currentFilter = 'all';
+function renderTracks() {
+const container = document.getElementById('tracks-container');
+container.innerHTML = '';
+const filtered = currentFilter === 'all'
+? tracks
+: tracks.filter(t => t.category === currentFilter);
+if (filtered.length === 0) {
+container.innerHTML = <p class="col-span-full text-center text-sky-700 py-8">No releases in this category yet. Upload one below!</p>;
+return;
+}
+filtered.forEach(track => {
+const card = document.createElement('div');
+card.className = 'glass-card rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between';
+card.innerHTML = `
+
+
+
+${track.category}
+
+${track.year}
+
+${track.title}
+Reciter: Nawa e Aza
+ Play MP3
+
+
+ Watch Video
+
+
+
+ Read Lyrics
+
+
+`;
+container.appendChild(card);
+});
+}
+function filterTracks(category) {
+currentFilter = category;
+document.querySelectorAll('.filter-btn').forEach(btn => {
+btn.classList.remove('bg-sky-500', 'text-white');
+btn.classList.add('text-sky-800');
+});
+const activeBtn = document.getElementById('btn-' + category);
+activeBtn.classList.add('bg-sky-500', 'text-white');
+activeBtn.classList.remove('text-sky-800');
+renderTracks();
+}
+function playAudio(id) {
+const track = tracks.find(t => t.id === id);
+if (!track.audioUrl) {
+alert('No MP3 file attached to this sample yet. Upload your MP3 in the Creator Studio below!');
+return;
+}
+const bar = document.getElementById('audio-bar');
+const audio = document.getElementById('main-audio');
+const dl = document.getElementById('player-download');
+document.getElementById('player-title').textContent = track.title;
+document.getElementById('player-subtitle').textContent = ${track.category} • ${track.year};
+audio.src = track.audioUrl;
+dl.href = track.audioUrl;
+dl.setAttribute('download', ${track.title}.mp3);
+bar.classList.remove('hidden');
+audio.play();
+}
+function getYouTubeEmbed(url) {
+const regExp = /(?:youtube.com(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu.be/)([^"&?/\s]{11})/;
+const match = url.match(regExp);
+return match ? https://youtube.com{match[1]} : null;
+}
+function openVideo(id) {
+const track = tracks.find(t => t.id === id);
+if (!track.videoUrl) {
+alert('No video link or file attached to this sample yet. Add a YouTube link or MP4 in the Creator Studio below!');
+return;
+}
+document.getElementById('modal-badge').textContent = ${track.category} Video;
+document.getElementById('modal-title').textContent = track.title;
+const ytEmbed = getYouTubeEmbed(track.videoUrl);
+const body = document.getElementById('modal-body');
+if (ytEmbed) {
+body.innerHTML = <div class="aspect-video w-full rounded-xl overflow-hidden bg-black"> <iframe class="w-full h-full" src="${ytEmbed}" frameborder="0" allowfullscreen></iframe> </div>;
+} else {
+body.innerHTML = <video controls autoplay class="w-full rounded-xl bg-black max-h-[60vh]" src="${track.videoUrl}"></video>;
+}
+document.getElementById('media-modal').classList.remove('hidden');
+}
+function openLyrics(id) {
+const track = tracks.find(t => t.id === id);
+document.getElementById('modal-badge').textContent = ${track.category} Lyrics;
+document.getElementById('modal-title').textContent = track.title;
+document.getElementById('modal-body').innerHTML =  <div class="whitespace-pre-line text-center text-sky-950 leading-loose text-base font-medium bg-sky-50 p-6 rounded-2xl border border-sky-100"> ${track.lyrics || 'Lyrics have not been added for this kalaam yet.'} </div>;
+document.getElementById('media-modal').classList.remove('hidden');
+}
+function closeModal() {
+document.getElementById('media-modal').classList.add('hidden');
+document.getElementById('modal-body').innerHTML = '';
+}
+document.getElementById('upload-form').addEventListener('submit', function(e) {
+e.preventDefault();
+const title = document.getElementById('track-title').value.trim();
+const category = document.getElementById('track-category').value;
+const year = document.getElementById('track-year').value.trim();
+const lyrics = document.getElementById('track-lyrics').value.trim();
+const audioFile = document.getElementById('track-audio-file').files[0];
+const audioUrlInput = document.getElementById('track-audio-url').value.trim();
+const audioUrl = audioFile ? URL.createObjectURL(audioFile) : audioUrlInput;
+const videoFile = document.getElementById('track-video-file').files[0];
+const videoUrlInput = document.getElementById('track-video-url').value.trim();
+const videoUrl = videoFile ? URL.createObjectURL(videoFile) : videoUrlInput;
+tracks.unshift({
+id: Date.now(),
+title,
+category,
+year,
+audioUrl,
+videoUrl,
+lyrics
+});
+renderTracks();
+this.reset();
+document.getElementById('releases').scrollIntoView({ behavior: 'smooth' });
+});
+renderTracks();
+
+
